@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados Académicos - Portal de Transparencia UCM</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8e8e8 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        /* ── HEADER ── */
+        .header {
+            background: linear-gradient(135deg, #b71234 0%, #8b0d27 100%);
+            color: white;
+            padding: 24px 30px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .header-icon {
+            width: 48px; height: 48px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+        .header h1 {
+            font-size: 22px;
+            font-weight: 400;
+            line-height: 1.3;
+        }
+        .header p {
+            font-size: 13px;
+            opacity: 0.85;
+            margin-top: 4px;
+        }
+
+        /* ── INTRO ── */
+        .intro {
+            padding: 20px 30px;
+            background: #fafafa;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .intro p {
+            font-size: 14px;
+            color: #2f2f2f;
+            line-height: 1.7;
+        }
+        .intro .note {
+            margin-top: 12px;
+            font-size: 13px;
+            color: #555;
+            padding: 10px 14px;
+            background: #eaf3fb;
+            border-left: 3px solid #1a6faa;
+            border-radius: 0 4px 4px 0;
+        }
+        .intro .note strong { color: #1a6faa; }
+
+        /* ── CONTROLS ── */
+        .controls {
+            padding: 24px 30px 0;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .control-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
+            align-items: flex-end;
+        }
+
+        .control-item {
+            display: flex;
+            flex-direction: column;
+            min-width: 200px;
+            flex: 1;
+        }
+        .control-item label {
+            font-weight: 600;
+            color: #2f2f2f;
+            margin-bottom: 8px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .control-item select,
+        .control-item input {
+            padding: 12px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 15px;
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .control-item input { cursor: text; }
+        .control-item select:hover,
+        .control-item input:hover  { border-color: #b71234; }
+        .control-item select:focus,
+        .control-item input:focus  {
+            outline: none;
+            border-color: #b71234;
+            box-shadow: 0 0 0 3px rgba(183,18,52,0.1);
+        }
+
+        /* ── TABS ── */
+        .tabs {
+            display: flex;
+            gap: 0;
+            border-bottom: none;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 14px 20px;
+            border: 2px solid #dee2e6;
+            border-bottom: none;
+            background: white;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            color: #555;
+            border-radius: 8px 8px 0 0;
+            transition: all 0.2s;
+            text-align: center;
+        }
+        .tab-btn:first-child { margin-right: 4px; }
+        .tab-btn:hover { border-color: #b71234; color: #b71234; background: #fff5f7; }
+        .tab-btn.active {
+            background: #b71234;
+            color: white;
+            border-color: #b71234;
+        }
+
+
+
+        /* ── MAIN CONTENT ── */
+        .content {
+            padding: 30px;
+        }
+
+        /* ── SECTION PANEL ── */
+        .section-panel {
+            background: #fafafa;
+            border-radius: 8px;
+            border-left: 4px solid #b71234;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        .section-panel h2 {
+            font-size: 17px;
+            font-weight: bold;
+            color: #b71234;
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #b71234;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .section-panel h2 .update-badge {
+            font-size: 11px;
+            font-weight: 600;
+            background: #eaf3fb;
+            color: #1a6faa;
+            padding: 3px 10px;
+            border-radius: 12px;
+            white-space: nowrap;
+        }
+
+        /* ── INDICATOR BLOCK ── */
+        .indicator {
+            margin-bottom: 28px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .indicator:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        .indicator h3 {
+            font-size: 15px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 12px;
+        }
+
+        /* ── LATEST COURSE BUTTONS ── */
+        .latest-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .btn-xlsx {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background: #28a745;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 13px;
+            transition: background 0.2s, box-shadow 0.2s, transform 0.1s;
+        }
+        .btn-xlsx:hover {
+            background: #1e7e34;
+            box-shadow: 0 4px 12px rgba(40,167,69,0.3);
+            transform: translateY(-1px);
+        }
+        .btn-csv {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background: white;
+            color: #1a6faa;
+            border: 2px solid #1a6faa;
+            padding: 9px 18px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 13px;
+            transition: background 0.2s, box-shadow 0.2s, transform 0.1s;
+        }
+        .btn-csv:hover {
+            background: #eaf3fb;
+            box-shadow: 0 4px 12px rgba(26,111,170,0.15);
+            transform: translateY(-1px);
+        }
+        .badge-open {
+            font-size: 10px;
+            font-weight: 700;
+            background: #d0e8f7;
+            color: #1a6faa;
+            padding: 2px 7px;
+            border-radius: 8px;
+            letter-spacing: 0.3px;
+        }
+
+        /* ── PREVIOUS COURSES ── */
+        .prev-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #555;
+            margin: 4px 0 8px;
+        }
+        .prev-courses {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .prev-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+        }
+        .prev-item .year { color: #555; }
+        .prev-item a.xl { color: #28a745; text-decoration: none; font-weight: 600; }
+        .prev-item a.xl:hover { text-decoration: underline; }
+        .prev-item a.cs { color: #1a6faa; text-decoration: none; font-weight: 600; }
+        .prev-item a.cs:hover { text-decoration: underline; }
+        .sep { color: #ccc; font-size: 12px; }
+
+        /* ── INDICATOR SEARCH HIGHLIGHT ── */
+        .indicator.hidden { display: none; }
+        .indicator h3 mark {
+            background: #fff3cd;
+            padding: 0 2px;
+            border-radius: 2px;
+        }
+
+        /* ── ACCORDION (COLLAPSIBLE) ── */
+        .accordion-btn {
+            width: 100%;
+            background: none;
+            border: none;
+            cursor: pointer;
+            text-align: left;
+            padding: 0;
+            font-family: inherit;
+        }
+        .accordion-btn h2 {
+            cursor: pointer;
+            user-select: none;
+        }
+        .accordion-btn h2::after {
+            content: '▲';
+            font-size: 12px;
+            margin-left: 8px;
+            transition: transform 0.2s;
+            display: inline-block;
+        }
+        .accordion-btn.collapsed h2::after {
+            transform: rotate(180deg);
+        }
+        .accordion-body {
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        .accordion-body.collapsed {
+            max-height: 0 !important;
+        }
+
+        /* ── ACTIVE COURSE LABEL ── */
+        .active-course-label {
+            font-size: 13px;
+            color: #28a745;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .active-course-label::before {
+            content: '●';
+            font-size: 10px;
+        }
+
+        /* ── ITALIC NOTE ── */
+        .italic-note {
+            font-style: italic;
+            font-size: 13px;
+            color: #777;
+            margin-top: 16px;
+        }
+
+        /* ── NO RESULTS ── */
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: #777;
+            font-size: 15px;
+        }
+
+        /* ── FOOTER ── */
+        .footer {
+            padding: 18px 30px;
+            background: #f8f9fa;
+            color: #2f2f2f;
+            text-align: center;
+            font-size: 13px;
+            border-top: 2px solid #e9ecef;
+        }
+        .footer a { color: #b71234; text-decoration: none; font-weight: 600; }
+        .footer .source {
+            margin-top: 6px;
+            font-size: 12px;
+            color: #777;
+        }
+        .footer .source a { color: #1a6faa; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            .header { padding: 16px 20px; }
+            .header h1 { font-size: 18px; }
+            .controls { padding: 16px 20px 0; }
+            .content { padding: 16px; }
+            .control-row { flex-direction: column; gap: 12px; }
+            .control-item { min-width: unset; }
+            .section-panel { padding: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="header-icon">🎓</div>
+        <div>
+            <h1>Resultados académicos</h1>
+            <p>Tasas de rendimiento, abandono y duración media · Grado y Máster</p>
+        </div>
+    </div>
+
+    <!-- INTRO -->
+    <div class="intro">
+        <p>En esta sección se recogen, de forma clara y actualizada, distintos indicadores de Grado y Máster, como tasas de rendimiento, abandono o duración media de los estudios, con el propósito de ofrecer información objetiva sobre el desempeño académico de la universidad.</p>
+        <p class="note">Cada indicador está disponible en formato <strong>Excel (.xlsx)</strong> y en <strong>CSV (.csv)</strong> — formato abierto, reutilizable sin software propietario.</p>
+    </div>
+
+    <!-- CONTROLS -->
+    <div class="controls">
+        <div class="control-row">
+            <div class="control-item" style="max-width: 260px;">
+                <label for="course-select">📅 Curso académico</label>
+                <select id="course-select">
+                    <option value="all">Todos los cursos</option>
+                    <option value="2024-25" selected>2024-2025</option>
+                    <option value="2023-24">2023-2024</option>
+                    <option value="2022-23">2022-2023</option>
+                    <option value="2021-22">2021-2022</option>
+                </select>
+            </div>
+
+        </div>
+
+        <!-- TABS -->
+        <div class="tabs" role="tablist">
+            <button class="tab-btn active" data-tab="grado" role="tab" aria-selected="true">📘 Grado</button>
+            <button class="tab-btn" data-tab="master" role="tab" aria-selected="false">📗 Máster</button>
+        </div>
+    </div>
+
+
+
+    <!-- MAIN CONTENT -->
+    <div class="content">
+
+        <!-- ═══════════ GRADO ═══════════ -->
+        <div id="tab-grado" class="tab-panel">
+
+            <!-- Créditos aprobados -->
+            <div class="section-panel" data-indicator="creditos aprobados rendimiento">
+                <button class="accordion-btn" onclick="toggleAccordion(this)">
+                    <h2>
+                        Tasa de créditos aprobados
+                        <span class="update-badge">Actualización: abril 2026</span>
+                    </h2>
+                </button>
+                <div class="accordion-body">
+
+                    <!-- 2024-25 -->
+                    <div class="indicator" data-course="2024-25">
+                        <h3>
+                            <span class="active-course-label">Curso más reciente</span>
+                            Curso 2024-2025
+                        </h3>
+                        <div class="latest-btns">
+                            <a class="btn-xlsx" href="https://www.ucm.es/portaldetransparencia/file/tasa-credito-aprobados-grado-2024-25">
+                                📥 Curso 2024-2025 · xlsx
+                            </a>
+                            <a class="btn-csv" href="https://www.ucm.es/portaldetransparencia/file/15-tasa-de-credito-aprobados-gradoweb">
+                                📄 CSV <span class="badge-open">datos abiertos</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Cursos anteriores -->
+                    <div class="indicator" data-course="2023-24 2022-23 2021-22">
+                        <p class="prev-label">Cursos anteriores:</p>
+                        <div class="prev-courses">
+                            <span class="prev-item" data-course="2023-24">
+                                <span class="year">2023-2024:</span>
+                                <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/tasa-creditos-aprobados-grado-2023-24">xlsx</a>
+                                <span class="sep">·</span>
+                                <a class="cs" href="https://www.ucm.es/portaldetransparencia/file/tasa-creditos-aprobados-grado-2023-24-1">csv</a>
+                            </span>
+                            <span class="prev-item" data-course="2022-23">
+                                <span class="year">2022-2023:</span>
+                                <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/tasa-creditos-aprobados-grado-2022-23">xlsx</a>
+                                <span class="sep">·</span>
+                                <a class="cs" href="https://www.ucm.es/portaldetransparencia/file/tasa-creditos-aprobados-grado-2022-23-1">csv</a>
+                            </span>
+                            <span class="prev-item" data-course="2021-22">
+                                <span class="year">2021-2022:</span>
+                                <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/tasa-creditos-aprobados-grado2021-22">xlsx</a>
+                                <span class="sep">·</span>
+                                <a class="cs" href="https://www.ucm.es/portaldetransparencia/file/tasa-creditos-aprobados-grado-2021-22">csv</a>
+                            </span>
+                        </div>
+                    </div>
+
+                    <p class="italic-note">Estos datos se actualizan anualmente.</p>
+                </div>
+            </div>
+
+            <!-- Duración de estudios -->
+            <div class="section-panel" data-indicator="duración duracion estudios tiempo permanencia">
+                <button class="accordion-btn" onclick="toggleAccordion(this)">
+                    <h2>
+                        Tasa de duración de estudios
+                        <span class="update-badge">Actualización: abril 2026</span>
+                    </h2>
+                </button>
+                <div class="accordion-body">
+
+                    <div class="indicator" data-course="2024-25">
+                        <h3>
+                            <span class="active-course-label">Curso más reciente</span>
+                            Curso 2024-2025
+                        </h3>
+                        <div class="latest-btns">
+                            <a class="btn-xlsx" href="https://www.ucm.es/portaldetransparencia/file/tasa-duracion-estudios-2024-25">
+                                📥 Curso 2024-2025 · xlsx
+                            </a>
+                            <a class="btn-csv" href="https://www.ucm.es/portaldetransparencia/file/10-tasa-duracion-estudios-gradoweb">
+                                📄 CSV <span class="badge-open">datos abiertos</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="indicator" data-course="2023-24 2022-23 2021-22">
+                        <p class="prev-label">Cursos anteriores:</p>
+                        <div class="prev-courses">
+                            <span class="prev-item" data-course="2023-24">
+                                <span class="year">2023-2024:</span>
+                                <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/tasa-duracion-estudios-grado-2023-24">xlsx</a>
+                                <span class="sep">·</span>
+                                <a class="cs" href="https://www.ucm.es/portaldetransparencia/file/tasa-duracion-estudios-grado-2023-24-1">csv</a>
+                            </span>
+                            <span class="prev-item" data-course="2022-23">
+                                <span class="year">2022-2023:</span>
+                                <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/tasa-duracion-estudios-grado-2022-23">xlsx</a>
+                                <span class="sep">·</span>
+                                <a class="cs" href="https://www.ucm.es/portaldetransparencia/file/tasa-duracion-estudios-grado-2022-23-1">csv</a>
+                            </span>
+                            <span class="prev-item" data-course="2021-22">
+                                <span class="year">2021-2022:</span>
+                                <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/tasa-duracion-estudiosgrado-2021-22">xlsx</a>
+                                <span class="sep">·</span>
+                                <a class="cs" href="https://www.ucm.es/portaldetransparencia/file/tasa-duracion-estudios-grado-2021-22">csv</a>
+                            </span>
+                        </div>
+                    </div>
+
+                    <p class="italic-note">Estos datos se actualizan anualmente.</p>
+                </div>
+            </div>
+
+            <!-- Abandono -->
+            <div class="section-panel" data-indicator="abandono deserción baja">
+                <button class="accordion-btn" onclick="toggleAccordion(this)">
+                    <h2>
+                        Tasa de abandono
+                        <span class="update-badge">Actualización: abril 2026</span>
+                    </h2>
+                </button>
+                <div class="accordion-body">
+
+                    <!-- 2025-26 es el más reciente para abandono -->
+                    <div class="indicator" data-course="2024-25">
+                        <h3>
+                            <span class="active-course-label">Curso más reciente</span>
+                            Curso 2025-2026
+                        </h3>
+                        <div class="latest-btns">
+                            <a class="btn-xlsx" href="https://www.ucm.es/portaldetransparencia/file/tasa-abandono-grado-2025-26">
+                                📥 Curso 2025-2026 · xlsx
+                            </a>
+                            <a class="btn-csv" href="https://www.ucm.es/portaldetransparencia/file/11-tasa-de-abandono-2025-26-gradoweb">
+                                📄 CSV <span class="badge-open">datos abiertos</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="indicator" data-course="2023-24 2022-23 2021-22">
+                        <p class="prev-label">Cursos anteriores:</p>
+                        <div class="prev-courses">
+                            <span class="prev-item" data-course="2023-24">
+                                <span class="year">2024-2025:</span>
+                                <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/tasa-abandono-grado-2024-25">xlsx</a>
+                                <span class="sep">·</span>
+                                <a class="cs" href="https://www.ucm.es/portaldetransparencia/file/tasa-abandono-grado-2024-25-1">csv</a>
+                            </span>
+                            <span class="prev-item" data-course="2022-23">
+                                <span class="year">2023-2024:</span>
+                                <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/tasa-abandono-grado-2023-24">xlsx</a>
+                                <span class="sep">·</span>
+                                <a class="cs" href="https://www.ucm.es/portaldetransparencia/file/tasa-abandono-grado-2023-24-1">csv</a>
+                            </span>
+                            <span class="prev-item" data-course="2021-22">
+                                <span class="year">2022-2023:</span>
+                                <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/tasa-abandono-grado-2022-23">xlsx</a>
+                                <span class="sep">·</span>
+                                <a class="cs" href="https://www.ucm.es/portaldetransparencia/file/tasa-abandono-grado-2022-23-1">csv</a>
+                            </span>
+                        </div>
+                    </div>
+
+                    <p class="italic-note">Estos datos se actualizan anualmente.</p>
+                </div>
+            </div>
+
+            <!-- NO RESULTS GRADO -->
+            <div id="no-results-grado" class="no-results" style="display:none;">
+                No se han encontrado indicadores que coincidan con la búsqueda.
+            </div>
+
+        </div><!-- /tab-grado -->
+
+
+        <!-- ═══════════ MÁSTER ═══════════ -->
+        <div id="tab-master" class="tab-panel" style="display:none;">
+
+            <!-- Créditos aprobados Máster -->
+            <div class="section-panel" data-indicator="creditos aprobados rendimiento">
+                <button class="accordion-btn" onclick="toggleAccordion(this)">
+                    <h2>
+                        Tasa de créditos aprobados
+                        <span class="update-badge">Actualización: abril 2026</span>
+                    </h2>
+                </button>
+                <div class="accordion-body">
+
+                    <div class="indicator" data-course="2024-25">
+                        <h3>
+                            <span class="active-course-label">Curso más reciente</span>
+                            Curso 2024-2025
+                        </h3>
+                        <div class="latest-btns">
+                            <a class="btn-xlsx" href="https://www.ucm.es/portaldetransparencia/file/tasa-creditos-aprobados-master-2024-25">
+                                📥 Curso 2024-2025 · xlsx
+                            </a>
+                            <a class="btn-csv" href="https://www.ucm.es/portaldetransparencia/file/15-tasa-de-credito-aprobados-masterweb">
+                                📄 CSV <span class="badge-open">datos abiertos</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="indicator" data-course="2023-24 2022-23 2021-22">
+                        <p class="prev-label">Cursos anteriores:</p>
+                        <div class="prev-courses">
+                            <span class="prev-item" data-course="2023-24">
+                                <span class="year">2023-2024:</span>
+                                <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/tasa-creditos-aprobados-master-2023-24">xlsx</a>
+                                <span class="sep">·</span>
+                                <a class="cs" href="https://www.ucm.es/portaldetransparencia/file/tasa-creditos-aprobados-master-2023-24-1">csv</a>
+                            </span>
+                            <span class="prev-item" data-course="2022-23">
+                                <span class="year">2022-2023:</span>
+                                <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/tasa-creditos-aprobados-master-2022-23">xlsx</a>
+                                <span class="sep">·</span>
+                                <a class="cs" href="https://www.ucm.es/portaldetransparencia/file/tasa-creditos-aprobados-master-2022-23-1">csv</a>
+                            </span>
+                            <span class="prev-item" data-course="2021-22">
+                                <span class="year">2021-2022:</span>
+                                <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/tasa-creditos-aprobadosmaster-2021-22">xlsx</a>
+                                <span class="sep">·</span>
+                                <a class="cs" href="https://www.ucm.es/portaldetransparencia/file/tasa-creditos-aprobados-master-2021-22">csv</a>
+                            </span>
+                        </div>
+                    </div>
+
+                    <p class="italic-note">Estos datos se actualizan anualmente.</p>
+                </div>
+            </div>
+
+            <!-- Duración de estudios Máster -->
+            <div class="section-panel" data-indicator="duración duracion estudios tiempo permanencia">
+                <button class="accordion-btn" onclick="toggleAccordion(this)">
+                    <h2>
+                        Tasa de duración de estudios
+                        <span class="update-badge">Actualización: abril 2026</span>
+                    </h2>
+                </button>
+                <div class="accordion-body">
+
+                    <div class="indicator" data-course="2024-25">
+                        <h3>
+                            <span class="active-course-label">Curso más reciente</span>
+                            Curso 2024-2025
+                        </h3>
+                        <div class="latest-btns">
+                            <a class="btn-xlsx" href="https://www.ucm.es/portaldetransparencia/file/tasa-duracion-estudios-master-2024-25">
+                                📥 Curso 2024-2025 · xlsx
+                            </a>
+                            <a class="btn-csv" href="https://www.ucm.es/portaldetransparencia/file/10-tasa-duracion-estudios-masterweb">
+                                📄 CSV <span class="badge-open">datos abiertos</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="indicator" data-course="2023-24 2022-23 2021-22">
+                        <p class="prev-label">Cursos anteriores:</p>
+                        <div class="prev-courses">
+                            <span class="prev-item" data-course="2023-24">
+                                <span class="year">2023-2024:</span>
+                                <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/tasa-duracion-estudios-master-2023-24">xlsx</a>
+                                <span class="sep">·</span>
+                                <a class="cs" href="https://www.ucm.es/portaldetransparencia/file/tasa-duracion-estudios-master-2023-24-1">csv</a>
+                            </span>
+                            <span class="prev-item" data-course="2022-23">
+                                <span class="year">2022-2023:</span>
+                                <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/tasa-duracion-estudios-master-2022-23">xlsx</a>
+                                <span class="sep">·</span>
+                                <a class="cs" href="https://www.ucm.es/portaldetransparencia/file/tasa-duracion-estudios-master-2022-23-1">csv</a>
+                            </span>
+                            <span class="prev-item" data-course="2021-22">
+                                <span class="year">2021-2022:</span>
+                                <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/tasa-duracion-estudiosmaster-2021-22">xlsx</a>
+                                <span class="sep">·</span>
+                                <a class="cs" href="https://www.ucm.es/portaldetransparencia/file/tasa-duracion-estudios-master-2021-22">csv</a>
+                            </span>
+                        </div>
+                    </div>
+
+                    <p class="italic-note">Estos datos se actualizan anualmente.</p>
+                </div>
+            </div>
+
+            <!-- Abandono Máster -->
+            <div class="section-panel" data-indicator="abandono deserción baja">
+                <button class="accordion-btn" onclick="toggleAccordion(this)">
+                    <h2>
+                        Tasa de abandono
+                        <span class="update-badge">Actualización: abril 2026</span>
+                    </h2>
+                </button>
+                <div class="accordion-body">
+
+                    <div class="indicator" data-course="2024-25">
+                        <h3>
+                            <span class="active-course-label">Curso más reciente</span>
+                            Curso 2025-2026
+                        </h3>
+                        <div class="latest-btns">
+                            <a class="btn-xlsx" href="https://www.ucm.es/portaldetransparencia/file/tasa-abandono-2025-26-master">
+                                📥 Curso 2025-2026 · xlsx
+                            </a>
+                            <a class="btn-csv" href="https://www.ucm.es/portaldetransparencia/file/11-tasa-de-abandono-2025-26-masterweb">
+                                📄 CSV <span class="badge-open">datos abiertos</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="indicator" data-course="2023-24 2022-23 2021-22">
+                        <p class="prev-label">Cursos anteriores:</p>
+                        <div class="prev-courses">
+                            <span class="prev-item" data-course="2023-24">
+                                <span class="year">2024-2025:</span>
+                                <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/tasa-abandono-master-2024-25">xlsx</a>
+                                <span class="sep">·</span>
+                                <a class="cs" href="https://www.ucm.es/portaldetransparencia/file/tasa-abandono-master-2024-25-1">csv</a>
+                            </span>
+                            <span class="prev-item" data-course="2022-23">
+                                <span class="year">2023-2024:</span>
+                                <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/tasa-abandono-master-2023-24">xlsx</a>
+                                <span class="sep">·</span>
+                                <a class="cs" href="https://www.ucm.es/portaldetransparencia/file/tasa-abandono-master-2023-24-1">csv</a>
+                            </span>
+                            <span class="prev-item" data-course="2021-22">
+                                <span class="year">2022-2023:</span>
+                                <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/tasa-abandono-master-2022-23">xlsx</a>
+                                <span class="sep">·</span>
+                                <a class="cs" href="https://www.ucm.es/portaldetransparencia/file/tasa-abandono-master-2022-23-1">csv</a>
+                            </span>
+                        </div>
+                    </div>
+
+                    <p class="italic-note">Estos datos se actualizan anualmente.</p>
+                </div>
+            </div>
+
+            <!-- NO RESULTS MASTER -->
+            <div id="no-results-master" class="no-results" style="display:none;">
+                No se han encontrado indicadores que coincidan con la búsqueda.
+            </div>
+
+        </div><!-- /tab-master -->
+
+    </div><!-- /content -->
+
+    <!-- FOOTER -->
+    <div class="footer">
+        Universidad Complutense de Madrid | Portal de Transparencia
+        <div class="source">
+            Datos facilitados por el
+            <a href="https://ucm.es/cii" target="_blank" rel="noopener">Centro de Inteligencia Institucional ↗</a>
+        </div>
+    </div>
+
+</div><!-- /container -->
+
+<script>
+    /* ══════════════════════════════════════
+       TABS
+    ══════════════════════════════════════ */
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = { grado: document.getElementById('tab-grado'), master: document.getElementById('tab-master') };
+
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            tabBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+            btn.classList.add('active');
+            btn.setAttribute('aria-selected', 'true');
+
+            Object.values(tabPanels).forEach(p => p.style.display = 'none');
+            tabPanels[btn.dataset.tab].style.display = 'block';
+
+            applyFilters();
+        });
+    });
+
+    /* ══════════════════════════════════════
+       ACCORDION
+    ══════════════════════════════════════ */
+    function toggleAccordion(btn) {
+        const body = btn.nextElementSibling;
+        const isCollapsed = body.classList.contains('collapsed');
+        if (isCollapsed) {
+            body.classList.remove('collapsed');
+            body.style.maxHeight = body.scrollHeight + 'px';
+            btn.classList.remove('collapsed');
+        } else {
+            body.style.maxHeight = body.scrollHeight + 'px';
+            requestAnimationFrame(() => {
+                body.classList.add('collapsed');
+                btn.classList.add('collapsed');
+            });
+        }
+    }
+
+    // Init accordion heights
+    document.querySelectorAll('.accordion-body').forEach(body => {
+        body.style.maxHeight = body.scrollHeight + 'px';
+    });
+
+    /* ══════════════════════════════════════
+       FILTERS
+    ══════════════════════════════════════ */
+    const courseSelect = document.getElementById('course-select');
+
+    function normalizar(txt) {
+        return txt.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function applyFilters() {
+        const selectedCourse = courseSelect.value;
+
+        // Detect active tab
+        const activeTab = document.querySelector('.tab-btn.active').dataset.tab;
+        const panel     = tabPanels[activeTab];
+        const panels    = panel.querySelectorAll('.section-panel');
+
+        let visibleSections = 0;
+
+        panels.forEach(section => {
+            section.style.display = '';
+            visibleSections++;
+
+            // Course filter: show/hide individual indicators
+            const indicators = section.querySelectorAll('.indicator');
+            indicators.forEach(ind => {
+                const courses = (ind.dataset.course || '').split(' ');
+
+                if (selectedCourse === 'all') {
+                    ind.classList.remove('hidden');
+                    // Show all prev-items
+                    ind.querySelectorAll('.prev-item').forEach(pi => pi.style.display = '');
+                } else {
+                    // For the "latest" indicator block (single course)
+                    if (!ind.querySelector('.prev-courses')) {
+                        ind.classList.toggle('hidden', !courses.includes(selectedCourse));
+                    } else {
+                        // For "previous courses" block: filter inline items
+                        const prevItems = ind.querySelectorAll('.prev-item');
+                        let anyVisible = false;
+                        prevItems.forEach(pi => {
+                            const piCourse = pi.dataset.course || '';
+                            const show = piCourse === selectedCourse;
+                            pi.style.display = show ? '' : 'none';
+                            if (show) anyVisible = true;
+                        });
+                        ind.classList.toggle('hidden', !anyVisible);
+                    }
+                }
+            });
+
+            // Recompute accordion max-height after filter
+            const body = section.querySelector('.accordion-body');
+            if (body && !body.classList.contains('collapsed')) {
+                body.style.maxHeight = 'none';
+                const h = body.scrollHeight;
+                body.style.maxHeight = h + 'px';
+            }
+        });
+
+        // No results message
+        const noResultsEl = document.getElementById('no-results-' + activeTab);
+        if (noResultsEl) noResultsEl.style.display = visibleSections === 0 ? '' : 'none';
+    }
+
+    courseSelect.addEventListener('change', applyFilters);
+
+    // Initial
+    applyFilters();
+</script>
+
+</body>
+</html>
